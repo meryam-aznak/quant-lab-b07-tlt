@@ -1,16 +1,127 @@
-# D04 — Module de risque | Quant Lab B07 – TLT
+# D04 — Module de risque
+
+**Quant Lab | B07 – TLT | Présentation du livrable**
 
 ## 1. Objectif
 
-Ce livrable prolonge D03 (économétrie de la moyenne) par la modélisation du risque de l’ETF TLT, exposé aux obligations du Trésor américain à duration longue. Il vise à prévoir la volatilité à une séance, à estimer la Value at Risk (VaR) et l’Expected Shortfall (ES), puis à vérifier ces prévisions hors échantillon.
+Dans le D03, nous avons prédit les rendements de TLT avec ARIMA(1,0,1). Mais prévoir une hausse ne suffit pas pour décider d’investir : il faut aussi connaître le risque associé.
 
-**Question B07 :** Une bonne prévision statistique conduit-elle nécessairement à un meilleur trading d’un actif sensible aux taux ?
+**Notre objectif : prévoir la volatilité de la prochaine séance et estimer les pertes potentielles.**
 
-Le module prépare la comparaison entre une stratégie directionnelle et une stratégie filtrée par le risque (D06). Il ne constitue pas encore un moteur de trading.
+## 2. Démarche suivie
 
-## 2. Installation et exécution
+```mermaid
+flowchart TD
+    A[D02 - Données TLT] --> B[D03 - ARIMA]
+    B --> C[Résidus ARIMA]
+    C --> D[Test ARCH-LM]
+    D --> E[GARCH 1,1]
+    E --> F[Volatilité prévue]
+    B --> G[VaR et Expected Shortfall]
+    F --> G
+    G --> H[Vérification des prévisions]
+    H --> I[D06 - Stratégie filtrée par risque]
+```
 
-Prérequis : Python 3.11+, livrables D02 et D03 intégrés au dépôt, notamment `requirements_d03.txt` et le snapshot `reports/20261119T182124Z/series_synchronisees.csv`.
+## 3. Analyse des résidus et test ARCH-LM
+
+Les résidus sont les écarts entre les rendements réels et les rendements prévus par ARIMA. Nous les avons analysés pour vérifier si les fortes variations ont tendance à se regrouper dans le temps.
+
+Le test ARCH-LM permet de détecter ce phénomène. Une p-value inférieure à 0,05 indique un effet ARCH significatif. Les valeurs obtenues avant GARCH sont proches de zéro : cela justifie l’utilisation d’un modèle de volatilité.
+
+## 4. Mise en place de GARCH(1,1)
+
+GARCH prévoit la volatilité de la prochaine séance en tenant compte des chocs passés et de la volatilité précédente.
+
+Nous avons choisi GARCH(1,1) parce qu’il est simple, interprétable et adapté aux séries financières.
+
+| ARIMA | GARCH |
+|---|---|
+| Prévoit le rendement attendu | Prévoit la volatilité |
+| Estime la direction et l’ampleur du rendement | Estime l’incertitude autour de la prévision |
+
+### Paramètres du modèle final
+
+| Paramètre | Valeur | Interprétation |
+|---|---:|---|
+| Oméga | 0,01973 | Constante de variance (en points de pourcentage au carré) |
+| Alpha | 0,09353 | Réaction aux chocs récents |
+| Bêta | 0,88787 | Persistance de la volatilité précédente |
+| Alpha + bêta | 0,98140 | Les chocs de volatilité peuvent persister |
+
+## 5. Comment avons-nous vérifié GARCH ?
+
+Nous avons réalisé le test ARCH-LM une deuxième fois sur les résidus standardisés, c’est-à-dire les erreurs ajustées selon la volatilité estimée.
+
+| Historique d’estimation | P-value avant GARCH | P-value après GARCH |
+|---|---:|---:|
+| 2018–2022 (modèle de validation) | 1,896 × 10⁻⁸⁶ | 0,9823 |
+| 2018–2024 (modèle final) | 3,083 × 10⁻¹⁰⁹ | 0,9738 |
+
+**Interprétation :** après GARCH, aucun effet ARCH résiduel significatif n’est détecté au seuil de 5 %. Cela ne signifie pas que le modèle est parfait.
+
+Les diagnostics ci-dessus portent sur les historiques d’estimation, et non sur les observations futures du test final.
+
+### Comparaison des prévisions de variance hors échantillon
+
+| Période | Variance constante (MSE) | GARCH (MSE) | Réduction de l’erreur |
+|---|---:|---:|---:|
+| Validation | 2,423887 × 10⁻⁸ | 2,409496 × 10⁻⁸ | 0,59 % |
+| Test final | 9,982741 × 10⁻⁹ | 6,822984 × 10⁻⁹ | 31,65 % |
+
+GARCH améliore la prévision de variance sur le test final, mais son avantage est beaucoup plus faible en validation. La variance réelle n’étant pas directement observable, nous utilisons les erreurs de prévision au carré comme approximation.
+
+[Consulter les diagnostics](reports/D04/diagnostics.csv) · [Paramètres](reports/D04/parametres.csv)
+
+## 6. VaR et Expected Shortfall
+
+À partir du rendement prévu par ARIMA et de la volatilité prévue par GARCH, nous calculons deux indicateurs de risque sur une séance.
+
+| Indicateur | Rôle |
+|---|---|
+| VaR | Estimer un seuil de perte potentielle |
+| Expected Shortfall (ES) | Estimer la perte moyenne lorsque ce seuil est dépassé |
+
+**Exemple fictif :** pour une exposition de 100 000 USD, une VaR à 95 % de 2 000 USD signifie que le modèle estime à 5 % la probabilité de perdre plus de 2 000 USD. Un ES de 3 000 USD signifie que la perte moyenne estimée au-delà du seuil est de 3 000 USD.
+
+Nous utilisons 95 % et 99 % pour étudier les pertes importantes et les pertes plus rares et plus graves. Ces pourcentages sont des niveaux de confiance, pas des taux de précision du modèle.
+
+## 7. Vérification sur les données réelles
+
+### VaR — test final (459 séances)
+
+| Indicateur | VaR 95 % | VaR 99 % |
+|---|---:|---:|
+| Dépassements attendus | 22,95 | 4,59 |
+| Dépassements observés | 15 | 4 |
+| Fréquence observée | 3,27 % | 0,87 % |
+| P-value du test binomial | 0,1066 | 1,0000 |
+
+Les tests ne rejettent pas les fréquences attendues au seuil de 5 %. Ils ne prouvent cependant ni une calibration parfaite ni l’indépendance des dépassements.
+
+### Expected Shortfall — test final
+
+| Niveau | ES moyenne les jours de dépassement | Perte moyenne observée ces jours |
+|---|---:|---:|
+| 95 % | 1,490 % | 1,607 % |
+| 99 % | 1,867 % | 2,012 % |
+
+Les pertes extrêmes observées sont légèrement supérieures aux estimations. Notre hypothèse de distribution normale peut expliquer cette sous-estimation, mais ce n’est pas une cause démontrée. Le contrôle de l’ES reste descriptif, notamment avec seulement quatre dépassements à 99 %.
+
+![Graphique des prévisions de risque sur le test](reports/D04/risque_test.png)
+
+[Tableau de vérification](reports/D04/verification.csv) · [Prévisions datées](reports/D04/previsions_risque.csv)
+
+## 8. Protocole temporel et tests
+
+| Période | Utilisation |
+|---|---|
+| 2018–2022 | Apprentissage initial |
+| 2023–2024 | Validation |
+| 2018–2024 | Estimation du modèle final |
+| 2025–30 octobre 2026 | Test hors échantillon |
+
+Chaque prévision utilise uniquement les informations disponibles avant la séance cible afin d’éviter la fuite de données.
 
 Depuis la racine du dépôt :
 
@@ -20,111 +131,15 @@ python -m src.risk
 python -m pytest tests/test_risk.py -v
 ```
 
-Le module fonctionne sur le snapshot local, sans téléchargement de nouvelles données ni connexion à un courtier. Les résultats sont régénérés dans `reports/D04/`.
+| Test automatisé | Résultat local |
+|---|---|
+| `test_causal_variance` — causalité des prévisions | Réussi |
+| `test_risk_units` — cohérence des unités | Réussi |
 
-## 3. Structure des fichiers
+**2 tests réussis en 4,64 s.** Les 22 avertissements concernaient des fonctionnalités dépréciées de bibliothèques ; aucun test n’a échoué.
 
-```text
-src/risk.py                         # Modélisation et évaluation du risque
-tests/test_risk.py                   # Tests automatisés
-requirements_d04.txt                # Dépendances (inclut D03)
-reports/D04/
-├── README.md                       # Ce document (emplacement conseillé)
-├── diagnostics.csv                 # ARCH-LM et Ljung-Box
-├── parametres.csv                   # Paramètres GARCH
-├── previsions_risque.csv            # Prévisions datées et réalisations
-├── verification.csv                # MSE, couverture VaR et contrôle ES
-├── risque_test.png                  # Graphiques hors échantillon
-└── rapport_risque.md                # Analyse scientifique détaillée
-```
+## 9. Conclusion et lien avec D06
 
-## 4. Méthodologie
+Nous avons développé un module ARIMA-GARCH capable de fournir des prévisions de rendement, de volatilité et de pertes potentielles. Les résultats montrent une amélioration de la prévision de variance face à une référence constante sur le test final, avec une limite concernant les pertes extrêmes.
 
-1. Charger les rendements journaliers TLT du snapshot D02 du 19/11/2026, avec le même échantillon que D03.
-2. Estimer ARIMA(1,0,1) pour la moyenne et récupérer ses résidus.
-3. Appliquer le test ARCH-LM à 10 retards pour détecter une variance conditionnelle non constante.
-4. Estimer GARCH(1,1) par maximum de vraisemblance gaussienne avec SciPy : `h[t] = omega + alpha * e[t-1]² + beta * h[t-1]`.
-5. Calculer la volatilité conditionnelle ainsi que la VaR et l’ES à 95 % et 99 %, sous hypothèse normale.
-6. Vérifier les résidus standardisés, comparer la variance prévue à un proxy observé (erreur ARIMA au carré) et contrôler les violations de VaR et la sévérité des pertes.
-
-### Protocole temporel
-
-| Phase | Historique d’estimation | Évaluation | Séances évaluées |
-|---|---|---|---:|
-| Validation | 2018–2022 | 2023–2024 | 502 |
-| Test final | 2018–2024 | 01/01/2025–30/10/2026 | 459 |
-
-Les paramètres restent fixes dans chaque fenêtre d’évaluation. L’état ARIMA et la variance sont actualisés après observation du rendement réalisé. Chaque prévision à une séance est produite avant la réalisation correspondante ; `signal_date` précède `Date`.
-
-### Unités et conventions
-
-Les résidus utilisés pour GARCH sont exprimés en points de pourcentage ; la variance interne est en points de pourcentage au carré. Les exports utilisent des rendements décimaux : 0,01 correspond à 1 %. La VaR et l’ES sont exprimées en pertes signées à une séance sur une exposition TLT. Une violation survient lorsque `-return_actual > VaR`. Ces mesures ne représentent pas encore le risque d’un portefeuille simulé.
-
-## 5. Résultats
-
-### Diagnostics ARCH-LM
-
-Les libellés validation et test désignent ici les historiques d’estimation associés, et non des diagnostics calculés sur les observations futures.
-
-| Historique | p-value ARIMA | p-value GARCH standardisé |
-|---|---:|---:|
-| 2018–2022 | 1,896 × 10⁻⁸⁶ | 0,9823 |
-| 2018–2024 | 3,083 × 10⁻¹⁰⁹ | 0,9738 |
-
-L’effet ARCH significatif des résidus ARIMA n’est plus détecté après standardisation GARCH au seuil de 5 %. Le test Ljung-Box des résidus standardisés indique toutefois une dépendance linéaire résiduelle sur l’historique initial (p = 0,00986).
-
-### Paramètres GARCH finaux
-
-| Paramètre | Valeur approximative |
-|---|---:|
-| Omega (points de pourcentage²) | 0,01973 |
-| Alpha | 0,09353 |
-| Beta | 0,88787 |
-| Alpha + Beta | 0,98140 |
-
-La persistance élevée indique que les chocs de volatilité se dissipent progressivement.
-
-### Prévision de variance
-
-| Période | MSE GARCH | MSE variance constante |
-|---|---:|---:|
-| Validation | 2,409496 × 10⁻⁸ | 2,423887 × 10⁻⁸ |
-| Test | 6,822984 × 10⁻⁹ | 9,982741 × 10⁻⁹ |
-
-Sur le test final, GARCH réduit la MSE d’environ 31,65 % par rapport à la référence constante. Le gain est plus faible en validation.
-
-### Couverture VaR et contrôle ES
-
-| Période | Niveau | Violations | Attendues | p binomiale | ES moyenne* | Perte moyenne* |
-|---|---:|---:|---:|---:|---:|---:|
-| Validation | 95 % | 29 | 25,10 | 0,411859 | 1,867 % | 1,930 % |
-| Validation | 99 % | 9 | 5,02 | 0,107512 | 2,325 % | 2,306 % |
-| Test | 95 % | 15 | 22,95 | 0,106636 | 1,490 % | 1,607 % |
-| Test | 99 % | 4 | 4,59 | 1,000000 | 1,867 % | 2,012 % |
-
-*Sur les jours de violation de la VaR correspondante.*
-
-Le test binomial ne rejette pas la couverture nominale au seuil de 5 %, sous hypothèse d’indépendance. L’ES sous-estime légèrement la perte moyenne observée lors des violations sur le test final.
-
-### Visualisation
-
-![Prévisions de volatilité, VaR et ES sur le test final](risque_test.png)
-
-## 6. Tests et reproductibilité
-
-Exécution locale confirmée : **2 tests réussis** en 4,64 s.
-
-- `test_causal_variance` : vérification de la causalité du calcul de variance.
-- `test_risk_units` : vérification des unités des mesures de risque.
-
-Les 22 avertissements `Pandas4Warning` observés proviennent de fonctions dépréciées utilisées par statsmodels ; ils n’ont pas empêché l’exécution. Un environnement virtuel avec des versions compatibles et figées est recommandé pour la reproductibilité finale (D09).
-
-## 7. Conclusion et limites
-
-GARCH(1,1) complète ARIMA en modélisant la dynamique du risque. Les résultats soutiennent son utilisation comme composante d’une future stratégie filtrée par le risque. Ils ne démontrent pas encore une amélioration de la performance économique du trading.
-
-L’hypothèse normale peut sous-estimer les pertes extrêmes. Le carré de l’erreur ARIMA est un proxy bruité de la variance latente. Le contrôle ES est descriptif et le test binomial ne vérifie pas l’indépendance des violations. Le faible nombre de violations à 99 % limite également la portée des conclusions.
-
-La valeur économique du filtre sera évaluée au D06 avec des règles de décision fixées hors test, les coûts de transaction, les contraintes long/cash et l’exécution au plus tôt à l’ouverture suivante.
-
-Pour l’analyse détaillée, consulter [rapport_risque.md](rapport_risque.md).
+Dans D06, nous comparerons une stratégie directionnelle à une stratégie filtrée par le risque. Nous chercherons à déterminer si la prise en compte du risque améliore les décisions de trading et la protection du capital. D04 ne démontre pas encore cette valeur économique.

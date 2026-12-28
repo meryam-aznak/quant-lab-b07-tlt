@@ -1,0 +1,42 @@
+{
+  "selected": {
+    "ARIMA": {
+      "order": [
+        1,
+        0,
+        1
+      ]
+    },
+    "SARIMA": {
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        0,
+        0,
+        1,
+        5
+      ]
+    },
+    "SARIMAX": {
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "champion_validation": "SARIMAX",
+  "selection_metric": "RMSE validation",
+  "train_end": "2022-12-30",
+  "validation_end": "2024-12-31",
+  "source": "reports/D02/20261226T200300Z-26b27ad1/series_synchronisees.csv"
+}

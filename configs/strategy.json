@@ -1,0 +1,18 @@
+{
+  "version": "B07-v1",
+  "created_at_utc": "2026-12-27",
+  "capital": 100000,
+  "fee": 0.0005,
+  "slippage": 0.0005,
+  "round_trip_threshold": 0.002,
+  "daily_vol_target": 0.008,
+  "max_var95": 0.018,
+  "risk_free": 0,
+  "test_start": "2025-01-01",
+  "test_end": "2026-10-30",
+  "replay_start": "2026-11-01",
+  "mean_model": "ARIMA",
+  "seed": 42,
+  "note": "Règles fixées pour cette version le 27/12/2026. Test et replay rétrospectifs ; aucune preuve prospective antérieure à cette date.",
+  "replay_end": "2026-12-24"
+}

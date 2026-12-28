@@ -1,0 +1,160 @@
+{
+  "status": "validated",
+  "source": {
+    "mode": "snapshot",
+    "snapshot": "20261119T182124Z",
+    "files": {
+      "TLT": "2ae2d0a983f0e39210719e1409d1ad11ab93d34b3afe4f2eced7f4cd22305183",
+      "SPY": "4968ab221b4ef12729764cf7c1e3b372082c230079023daf6f63859ded94c46a"
+    }
+  },
+  "tickers": {
+    "TLT": {
+      "before": {
+        "ticker": "TLT",
+        "rows": 2220,
+        "first_date": "2018-01-02",
+        "last_date": "2026-10-30",
+        "missing_by_column": {
+          "Open": 0,
+          "High": 0,
+          "Low": 0,
+          "Close": 0,
+          "Adj Close": 0,
+          "Volume": 0
+        },
+        "issue_counts": {
+          "invalid_date": 0,
+          "duplicate_date": 0,
+          "missing_numeric": 0,
+          "nonfinite_numeric": 0,
+          "weekend_date": 0,
+          "nonpositive_price": 0,
+          "negative_volume": 0,
+          "ohlc_inconsistent": 0,
+          "extreme_adjusted_return_over_20pct": 0
+        },
+        "flagged_rows": 0,
+        "chronological": true,
+        "weekend_rows": 0
+      },
+      "after": {
+        "ticker": "TLT",
+        "rows": 2220,
+        "first_date": "2018-01-02",
+        "last_date": "2026-10-30",
+        "missing_by_column": {
+          "Open": 0,
+          "High": 0,
+          "Low": 0,
+          "Close": 0,
+          "Adj Close": 0,
+          "Volume": 0
+        },
+        "issue_counts": {
+          "invalid_date": 0,
+          "duplicate_date": 0,
+          "missing_numeric": 0,
+          "nonfinite_numeric": 0,
+          "weekend_date": 0,
+          "nonpositive_price": 0,
+          "negative_volume": 0,
+          "ohlc_inconsistent": 0,
+          "extreme_adjusted_return_over_20pct": 0
+        },
+        "flagged_rows": 0,
+        "chronological": true,
+        "weekend_rows": 0
+      },
+      "actions": {
+        "identical_duplicates_removed": 0,
+        "chronological_sort_needed": false,
+        "rows_before": 2220,
+        "rows_after": 2220
+      },
+      "blockers": []
+    },
+    "SPY": {
+      "before": {
+        "ticker": "SPY",
+        "rows": 2220,
+        "first_date": "2018-01-02",
+        "last_date": "2026-10-30",
+        "missing_by_column": {
+          "Open": 0,
+          "High": 0,
+          "Low": 0,
+          "Close": 0,
+          "Adj Close": 0,
+          "Volume": 0
+        },
+        "issue_counts": {
+          "invalid_date": 0,
+          "duplicate_date": 0,
+          "missing_numeric": 0,
+          "nonfinite_numeric": 0,
+          "weekend_date": 0,
+          "nonpositive_price": 0,
+          "negative_volume": 0,
+          "ohlc_inconsistent": 0,
+          "extreme_adjusted_return_over_20pct": 0
+        },
+        "flagged_rows": 0,
+        "chronological": true,
+        "weekend_rows": 0
+      },
+      "after": {
+        "ticker": "SPY",
+        "rows": 2220,
+        "first_date": "2018-01-02",
+        "last_date": "2026-10-30",
+        "missing_by_column": {
+          "Open": 0,
+          "High": 0,
+          "Low": 0,
+          "Close": 0,
+          "Adj Close": 0,
+          "Volume": 0
+        },
+        "issue_counts": {
+          "invalid_date": 0,
+          "duplicate_date": 0,
+          "missing_numeric": 0,
+          "nonfinite_numeric": 0,
+          "weekend_date": 0,
+          "nonpositive_price": 0,
+          "negative_volume": 0,
+          "ohlc_inconsistent": 0,
+          "extreme_adjusted_return_over_20pct": 0
+        },
+        "flagged_rows": 0,
+        "chronological": true,
+        "weekend_rows": 0
+      },
+      "actions": {
+        "identical_duplicates_removed": 0,
+        "chronological_sort_needed": false,
+        "rows_before": 2220,
+        "rows_after": 2220
+      },
+      "blockers": []
+    }
+  },
+  "synchronisation": {
+    "common_sessions": 2220,
+    "only_tlt": 0,
+    "only_spy": 0,
+    "only_tlt_dates": [],
+    "only_spy_dates": []
+  },
+  "blockers": [],
+  "warnings": [],
+  "calendar_limitation": "Pas de calendrier boursier officiel : une séance absente des deux actifs ne peut pas être détectée avec certitude.",
+  "policy": "Aucune imputation, aucun écrêtage; doublons identiques supprimés, conflits bloqués.",
+  "outputs": {
+    "spy_clean.csv": "2fbf63ffda10e70a9d7bbdeeaf6a050bef1887bc2deafb733b96326c00585523",
+    "coherence.png": "3e3fa376beed05585c13cdf0e640ca6b586de4bd688bae81cf87e0609b626963",
+    "tlt_clean.csv": "25e357344963f85eecdf08abaa758a230b7c0e530598de69c2e7b2cf836596d9",
+    "series_synchronisees.csv": "c1b2cc7874762f1bb314d208296d690f6cfafde265446aba3fdc176428da259b"
+  }
+}

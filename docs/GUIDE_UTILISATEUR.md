@@ -1,0 +1,19 @@
+# D09 — Guide utilisateur
+1. Installer Python 3.12, créer le venv, installer requirements_complete.txt et lancer python -m streamlit run app.py depuis la racine.
+2. DEMO: sélectionner Market Data; choisir TLT/SPY et la période, visualiser prix, volume, rendements et audit. Exporter CSV.
+3. Model Laboratory : comparer validation/test D03 et ML/DL, consulter les essais, choisir un modèle et regarder les résidus. Le bouton Réentraîner refait D03–D06 hors réseau.
+4. Risk Management : contrôler GARCH, VaR/ES, diagnostics et violations.
+5. Trading Strategy : inspecter signal daté, justification, exposition et quantité. Backtesting : comparer coûts, capital, drawdown, tableaux, journaux.
+6. Paper Trading : suivre les liquidités, les parts TLT, le capital et la progression sur cinq séances. La carte de prochaine séance affiche le signal, sa date, le rendement prévu, la VaR et l’exposition cible. Les onglets séparent le journal prospectif du replay rétrospectif : celui-ci ne remplace pas cinq nouvelles séances.
+7. LIVE : Actualiser les données récupère TLT/SPY jusqu’à la dernière clôture disponible (heure NY) et vérifie les séances. Avant l'ouverture, la carte utilise la clôture précédente; après ouverture elle attend la clôture requise pour la prochaine séance. Si échec, corriger la source puis relancer; ne jamais substituer silencieusement des prédictions anciennes. Le recalcul est séparé du suivi prospectif.
+8. **Suivi prospectif**, chaque matin avant ouverture NY et après acquisition de la séance précédente : Actualiser LIVE, aller à Paper Trading, cliquer Générer / régler. Ou lancer `python -m src.data --mode update` puis `python -m src.paper`. Le signal en attente est daté, sauvegardé, et ne peut être réécrit. Le moteur n'exécute que les signaux préparés avant l'ouverture correspondante et ne règle qu'après clôture avec OHLC réel; il ne crée pas d'ordres rétroactifs. Refaire au moins cinq séances de marché observées après le gel. Exporter le journal prospectif et conserver snapshots/provenances. N'effacez pas state.json. Les jours sans trade restent dans le journal et comptent comme séances si observés réellement.
+9. Lancer `python -m pytest -q` pour vérifications et `python -m src.reproduce` pour reproduction académique.
+10. Publier le dossier sur le dépôt GitHub du binôme après avoir vérifié les droits de redistribution des données ; ne pas publier de secrets. L'application n'utilise pas de clé ni argent réel.
+
+Limite : le paper suit des unités brutes et ne crédite pas les distributions; le backtest utilise les prix ajustés. Les résultats diffèrent donc potentiellement à cause de la convention. En mode LIVE un calendrier ou fournisseur peut changer. En cas de décalage, ne pas produire de preuve inventée.
+
+## D07 — Interface finance
+Le thème finance et les composants sont définis dans `.streamlit/config.toml` et `src/ui.py` : fond blanc, surfaces gris clair, couleurs désaturées, liste de suivi TLT/SPY cliquable et affichage de cours réels de clôture. Market Data permet de choisir aire, courbe ou chandeliers, avec période et MM20 optionnelle; les cours proviennent de données journalières et non intrajournalières. Les graphiques interactifs permettent le survol et le zoom; le menu conserve les six vues d’origine. Les résultats et paramètres gelés n’ont pas été modifiés. Pour installer une mise à jour sur un compte existant, voir README_DESIGN_UPDATE.txt.
+
+## Commande de suivi contrôlé D08
+`python -m src.paper_daily --status` audite les preuves sans réseau; `python -m src.paper_daily` traite uniquement une séance réellement clôturée et sauvegarde le prochain signal. Le workflow GitHub est facultatif et activable par le binôme (voir [SUIVI_PROSPECTIF_D08.md](SUIVI_PROSPECTIF_D08.md)). Le rapport de contrôle ne compte jamais le replay. Voir [DEPOT_GITHUB_D09.md](DEPOT_GITHUB_D09.md) pour la publication et la CI.

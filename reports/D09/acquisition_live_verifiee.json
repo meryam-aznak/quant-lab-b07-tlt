@@ -1,0 +1,26 @@
+{
+  "status": "validated",
+  "snapshot": "20261228T014729Z-828cdab7",
+  "source": "Yahoo Finance via yfinance",
+  "acquired_at_utc": "20261228T014729Z",
+  "last_expected_session": "2026-12-24",
+  "files": {
+    "TLT": {
+      "sha256": "cfe40bc53e3bb9b5dcff16805aff8574228b5c685fe1510641f0e25827d26d4c",
+      "rows": 2258,
+      "path": "tlt.csv"
+    },
+    "SPY": {
+      "sha256": "67c152926ecc695febc8aa18af307fd032eda5ee461371119b771e50a482f03e",
+      "rows": 2258,
+      "path": "spy.csv"
+    }
+  },
+  "outputs": {
+    "spy_clean.csv": "bbae5152c19c9a4a2602337134f53418ff8cad8777b134e3c47ab4509dbc214f",
+    "coherence.png": "279309e4634546207d2696b31a0aad816c0f289f77745472ac33a8dd9fb22a73",
+    "tlt_clean.csv": "8439d7a9ed87e88f2035c94bd9fd1e723f0fa6b605b8a0ab26d1c94cac079c05",
+    "series_synchronisees.csv": "bd8e3e87d5723dbc7e56698f6e3fa1af73b789175a6450f5a6a637d80c222b64"
+  },
+  "note": "Acquisition LIVE exécutée le 28/12/2026 avant la séance NYSE du jour. Cela valide le téléchargement et l’audit, pas une séance prospective réglée."
+}

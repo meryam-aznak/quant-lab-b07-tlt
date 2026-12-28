@@ -1,0 +1,29 @@
+{
+  "selected": {
+    "ARIMA": {
+      "order": [
+        1,
+        0,
+        1
+      ]
+    },
+    "SARIMA": {
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        0,
+        0,
+        1,
+        5
+      ]
+    }
+  },
+  "champion_validation": "ARIMA",
+  "selection_metric": "RMSE validation",
+  "data_file": "C:\\Users\\ACH\\OneDrive\\Documents\\master_idld\\quant-lab-b07-tlt-HYPERPARAMETRES\\quant-lab-b07-tlt\\reports\\D02\\20261226T200300Z-26b27ad1\\series_synchronisees.csv",
+  "train_end": "2022-12-30",
+  "validation_end": "2024-12-31"
+}

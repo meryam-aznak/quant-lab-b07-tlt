@@ -1,0 +1,42 @@
+name: D08 - Paper trading prospectif
+on:
+  workflow_dispatch:
+  schedule:
+    # Après la clôture NYSE et, en secours, avant l'ouverture suivante.
+    # Le calendrier et le délai de publication sont contrôlés par Python.
+    - cron: '37 22 * * 1-5'
+    - cron: '17 12 * * 1-5'
+permissions:
+  contents: write
+concurrency:
+  group: quant-paper-prospectif
+  cancel-in-progress: false
+jobs:
+  paper:
+    # L'exécution manuelle est explicite; la planification nécessite un opt-in.
+    if: github.event_name == 'workflow_dispatch' || vars.QUANT_PAPER_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements_paper.txt
+      - run: python -m pip install -r requirements_paper.txt
+      - name: Audit du signal et acquisition si nécessaire
+        run: python -m src.paper_daily
+      - name: Conserver les preuves et le journal
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/snapshots reports/D02 reports/D08/prospectif
+          if ! git diff --cached --quiet; then
+            git commit -m "D08 : preuve prospective horodatée (simulation)"
+            git push
+          fi
+      - name: Statut vérifié
+        run: python -m src.paper_daily --status

@@ -1,0 +1,14 @@
+{
+  "selected": {
+    "p": 1,
+    "q": 1
+  },
+  "mean_order": {
+    "order": [
+      1,
+      0,
+      1
+    ]
+  },
+  "selection_metric": "QLIKE validation"
+}

@@ -1,0 +1,42 @@
+{
+  "selected": {
+    "ARIMA": {
+      "order": [
+        1,
+        0,
+        1
+      ]
+    },
+    "SARIMA": {
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        0,
+        0,
+        1,
+        5
+      ]
+    },
+    "SARIMAX": {
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "champion_validation": "SARIMAX",
+  "selection_metric": "RMSE validation",
+  "data_file": "C:\\Users\\ACH\\Downloads\\Quant_Lab_B07_TLT_Projet_Complet\\quant-lab-b07-tlt\\reports\\D02\\20261227T232308Z-4d443cbd\\series_synchronisees.csv",
+  "train_end": "2022-12-30",
+  "validation_end": "2024-12-31"
+}

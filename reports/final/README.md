@@ -1,0 +1,6 @@
+# Résultats canoniques D03–D05
+Snapshot : reports/D02/20261226T200300Z-26b27ad1. Calcul exécuté le 27/12/2026.
+Pour D03 : comparaison_validation.csv, comparaison_test.csv, previsions_datees.csv (split explicite). Les fichiers previsions_test_modeles.csv et previsions_test.csv incluent aussi les 38 séances post-test pour continuité de l'état; ne pas calculer les scores académiques sans couper au 30/10/2026.
+Pour D04 : verification_academique.csv, verification_garch11_academique.csv et previsions_risque.csv (split validation/test/replay). Les fichiers verification.csv, comparaison_variance.csv et risque_test.png d'origine du calcul incluent le suivi étendu sous l'étiquette test; utiliser les exports _academique pour le test strict.
+Pour D05 : comparaison_academique.csv et previsions.csv distinguent validation, test et replay; comparaison.csv et comparaison.png avant la séparation incluent le suivi étendu. Les temps D03 par essai sont dans D03/hyperparametres.csv ; comparaison_academique.csv laisse les temps D03 vides, et les temps ML/DL test/replay concernent le calcul conjoint étendu.
+Les anciens résultats D03–D05 à la racine reports restent des archives historiques; ils ne sont pas la référence de la version finale.

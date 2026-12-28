@@ -1,0 +1,39 @@
+{
+  "status": "reproduction complète réussie",
+  "date": "2026-12-28",
+  "python": "3.12.16",
+  "configurations": 46,
+  "comparison": {
+    "D03": {
+      "configurations_retenues_identiques": true,
+      "rows": 5,
+      "max_absolute_differences": {
+        "MAE": 0.0,
+        "RMSE": 0.0,
+        "Direction (%)": 0.0
+      }
+    },
+    "D04": {
+      "configurations_retenues_identiques": true,
+      "rows": 6,
+      "max_absolute_differences": {
+        "violations": 0.0,
+        "variance_MSE": 1.3870373787984144e-17,
+        "constant_MSE": 0.0
+      }
+    },
+    "D05": {
+      "configurations_retenues_identiques": true,
+      "rows": 24,
+      "max_absolute_differences": {
+        "MAE": 0.0,
+        "RMSE": 0.0,
+        "Direction (%)": 0.0
+      }
+    },
+    "D06": {
+      "combinations": 10,
+      "max_absolute_capital_difference_usd": 7.033508154563606e-06
+    }
+  }
+}

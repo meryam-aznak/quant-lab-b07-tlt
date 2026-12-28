@@ -1,0 +1,22 @@
+{
+  "cash": 100000,
+  "shares": 0.0,
+  "pending": {
+    "mode": "PROSPECTIF",
+    "version": "B07-v1",
+    "signal_date": "2026-12-24",
+    "created_at_utc": "2026-12-27T22:30:29.658167+00:00",
+    "execution_date": "2026-12-28",
+    "market_open_utc": "2026-12-28T14:30:00+00:00",
+    "snapshot_signal": "20261226T200300Z-26b27ad1",
+    "signal_sha256": "85543350c38ae88f5b1a2c0c9061d187f7e5cf120a76902893595d03e98d6a7a",
+    "mean_forecast": 0.00027868264096871537,
+    "volatility": 0.006904355957683199,
+    "VaR95": 0.011077972297790504,
+    "ES95": 0.013963020820534616,
+    "target_weight": 0.0,
+    "reason": "Avantage prévu insuffisant après coûts"
+  },
+  "last_settled": null,
+  "journal": []
+}

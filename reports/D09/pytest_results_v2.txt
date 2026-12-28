@@ -1,0 +1,29 @@
+............................................................     [100%]
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+tests/test_cleaning.py: 6 warnings
+tests/test_live_update.py: 8 warnings
+  /workspace/scratch/ffb6895296ce/QUANT_LAB_B07_Ameliore/src/data.py:248: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+    return pd.read_csv(path, float_precision='round_trip')
+
+tests/test_cleaning.py: 201 warnings
+tests/test_live_update.py: 134 warnings
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/dates.py:328: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    NaT_int = np.datetime64('NaT').astype(np.int64)
+
+tests/test_cleaning.py::CleaningTests::test_original_snapshot_regression
+  /workspace/scratch/ffb6895296ce/QUANT_LAB_B07_Ameliore/tests/test_cleaning.py:128: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+    old=pd.read_csv(ROOT/'reports/20261119T182124Z/series_synchronisees.csv',float_precision='round_trip')
+
+tests/test_cleaning.py::CleaningTests::test_original_snapshot_regression
+  /workspace/scratch/ffb6895296ce/QUANT_LAB_B07_Ameliore/tests/test_cleaning.py:129: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+    new=pd.read_csv(path/'series_synchronisees.csv',float_precision='round_trip')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+60 passed, 352 warnings, 8 subtests passed in 30.49s

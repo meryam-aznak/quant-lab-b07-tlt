@@ -1,0 +1,13 @@
+{
+  "version": "B07-extension-v2",
+  "champion_validation": "SARIMAX",
+  "risk_champion_validation": "EWMA(0,94)",
+  "gradient_params": {
+    "max_iter": 80,
+    "max_leaf_nodes": 7,
+    "l2_regularization": 1.0
+  },
+  "source": "20261226T200300Z-26b27ad1",
+  "source_sha256": "85543350c38ae88f5b1a2c0c9061d187f7e5cf120a76902893595d03e98d6a7a",
+  "note": "Exploration distincte, aucune modification du journal B07-v1; s\u00e9lection RMSE/QLIKE validation sur p\u00e9riode historique d\u00e9j\u00e0 connue."
+}

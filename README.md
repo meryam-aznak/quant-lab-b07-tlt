@@ -1,216 +1,75 @@
-# QUANT LAB — B07 : TLT
-
-**Projet intégrateur — Trading Intelligent**  
-**Département d'informatique, Faculté des Sciences, Université Mohammed V de Rabat**  
-**Encadrant :** Pr. Tawfik Masrour
-
-## Équipe
-
-| Membre | Nom                | Responsabilités principales prévues                                                              |
-| ------ | ------------------ | ------------------------------------------------------------------------------------------------ |
-| 1      | Meryam Aznak       | Collecte et audit des données, analyse exploratoire, économétrie de la moyenne et du risque      |
-| 2      | Nouhaila Elbouhali | Machine Learning / Deep Learning, interface Streamlit, intégration des stratégies et du backtest |
-
-La définition des hypothèses, la gestion du risque, la validation scientifique, les tests, la documentation et la soutenance sont des responsabilités communes. La répartition pourra évoluer selon les besoins du projet.
-
-## Présentation du projet
-
-**QUANT LAB — B07 : TLT** est un projet intégrateur de Trading Intelligent dont l'objectif est de concevoir et de développer progressivement une application Web interactive, basée sur **Python**, dédiée à l'analyse des marchés financiers et à l'évaluation de stratégies de trading quantitatives.
-
-L'application vise à mettre en place une chaîne de traitement complète, allant de la collecte et de l'analyse des données de marché jusqu'à la prévision des rendements et des risques, la génération de signaux de trading et l'évaluation des stratégies en simulation.
-
-Le projet combine des approches statistiques, économétriques et de Machine Learning / Deep Learning afin d'étudier la relation entre la qualité des prévisions et la pertinence des décisions d'investissement. Une attention particulière sera accordée à la gestion du risque, à la maîtrise des coûts de transaction et à la reproductibilité des expériences.
-
-L'objectif est de développer un **outil intégré, modulaire et reproductible**, permettant de comparer différentes approches de trading dans un environnement de simulation réaliste, plutôt que de se limiter à une collection de notebooks indépendants.
-
-### Actifs financiers étudiés
-
-- **Actif principal — TLT :** ETF exposé aux obligations à long terme du Trésor américain (_iShares 20+ Year Treasury Bond ETF_), particulièrement sensible aux variations des taux d'intérêt et aux évolutions du marché obligataire.
-- **Actif de comparaison — SPY :** ETF répliquant l'indice S&P 500 (_SPDR S&P 500 ETF Trust_), utilisé comme référence pour mettre en perspective les comportements et les performances des stratégies étudiées.
+# QUANT LAB — B07 / TLT
+**Trading Intelligent — Université Mohammed V de Rabat, Faculté des Sciences**  
+Encadrant : Pr. Tawfik Masrour  
+Binôme : **Meryam Aznak / Nouhaila Elbouhali**
 
 ## Question scientifique
+Une meilleure prévision statistique du TLT conduit-elle nécessairement à un meilleur trading ? Nous comparons la stratégie directionnelle et la même stratégie filtrée par le risque, avec SPY comme instrument de comparaison. Simulation long/cash, 100 000 USD virtuels.
 
-**Une bonne prévision de l'évolution de TLT suffit-elle pour prendre de bonnes décisions de trading ?**
-
-L'objectif de notre projet est d'étudier si prévoir correctement la hausse ou la baisse de TLT permet réellement d'obtenir de meilleures performances en trading.
-
-Nous souhaitons comparer deux approches :
-
-- **Stratégie directionnelle :** prendre des décisions d'investissement uniquement à partir de la direction du rendement prévu.
-- **Stratégie avec filtre de risque :** utiliser la même prévision, tout en adaptant le niveau d'investissement selon le risque estimé.
-
-**Notre hypothèse :** prendre en compte le risque en plus des prévisions pourrait permettre de mieux gérer les investissements et d'obtenir un meilleur équilibre entre rendement et risque. Cette hypothèse sera vérifiée à travers des simulations et une comparaison des deux stratégies.
-
-## Périmètre fonctionnel prévu
-
-L'application devra comporter six espaces :
-
-1. **Market Data :** collecte, mise à jour contrôlée, qualité et visualisation des prix, volumes et rendements.
-2. **Model Laboratory :** références naïves, ARIMA/SARIMA/SARIMAX, modèles ML/DL, prévisions et diagnostics.
-3. **Risk Management :** ARCH/GARCH, volatilité prévue, VaR, Expected Shortfall et contraintes d'exposition.
-4. **Trading Strategy :** signaux datés, règles explicites et positions cibles.
-5. **Backtesting :** simulation historique, frais, drawdown et comparaison buy-and-hold / cash.
-6. **Paper Trading :** signaux et ordres fictifs sur de nouvelles séances réelles, journal exportable.
-
-Le parcours est : **données → variables → modèles de rendement et de risque → décision → backtest → paper trading**.
-
-## Données et protocole envisagés
-
-- Données journalières OHLCV de TLT, avec SPY synchronisé pour la comparaison.
-- Prix ajustés ou convention de total return documentée ; provenance, dates et éventuelles lacunes conservées.
-- Décision après clôture du jour _t_, exécution au plus tôt à l'ouverture de _t+1_.
-- Périodes proposées par le cahier : apprentissage **2018–2022**, validation **2023–2024**, test final **du 1er janvier 2025 au 30 octobre 2026**, sous réserve de disponibilité et validation par l'enseignant.
-- Aucune donnée future ne devra être utilisée pour produire un signal passé.
-
-## Contraintes de simulation
-
-- Capital initial : **100 000 USD virtuels**.
-- Position **long/cash** uniquement, exposition comprise entre 0 % et 100 %, sans vente à découvert ni levier.
-- Coûts du backtest : **0,05 % de frais + 0,05 % de glissement par côté**, soit **0,10 % par achat ou vente** ; scénario à coûts doublés.
-- Mesures prévues : rendement, volatilité, Sharpe, drawdown maximal, turnover, frais, transactions et mesures de risque.
-- Paper trading sur au moins cinq nouvelles séances documentées ; aucun argent réel.
-
-### Architecture technique prévue
-
-| Fichier / Dossier | Rôle                                                   |
-| ----------------- | ------------------------------------------------------ |
-| `app.py`          | Point d'entrée de l'application Streamlit              |
-| `src/data.py`     | Acquisition, préparation et contrôle des données       |
-| `src/features.py` | Création des variables explicatives et des cibles      |
-| `src/models/`     | Implémentation des modèles de prévision                |
-| `src/risk.py`     | Estimation du risque et calcul des indicateurs         |
-| `src/strategy.py` | Génération des signaux et positions cibles             |
-| `src/backtest.py` | Simulation historique et prise en compte des coûts     |
-| `src/paper.py`    | Gestion du Paper Trading et du journal des simulations |
-| `configs/`        | Paramètres et configurations du projet                 |
-| `tests/`          | Tests et vérifications du fonctionnement               |
-| `reports/`        | Rapports, résultats et analyses                        |
-
----
-
-## Répartition des tâches — Binôme B07
-
-La répartition des responsabilités est organisée par livrable afin de faciliter le suivi du développement et de garantir une contribution équilibrée des deux membres.
-
-| Domaine                                 | Meryam Aznak                   | Nouhaila Elbouhali          |
-| --------------------------------------- | ------------------------------ | --------------------------- |
-| Cadrage et README (D01)                 | Co-rédaction                   | Co-rédaction                |
-| Collecte, provenance et qualité (D02)   | Responsable principale         | Relecture et tests          |
-| Économétrie de la moyenne (D03)         | Responsable principale         | Relecture et intégration    |
-| Économétrie du risque (D04)             | Responsable principale         | Intégration des indicateurs |
-| Machine Learning et Deep Learning (D05) | Validation du protocole        | Responsable principale      |
-| Stratégies et Backtesting (D06)         | Règles de risque et validation | Implémentation principale   |
-| Interface Streamlit (D07)               | Contrôle des affichages        | Implémentation principale   |
-| Paper Trading (D08)                     | Contrôle du journal            | Intégration principale      |
-| Tests et reproductibilité (D09)         | Partagé                        | Partagé                     |
-| Rapport et soutenance (D10)             | Partagé                        | Partagé                     |
-
-Cette répartition est prévisionnelle et pourra évoluer en fonction de l'avancement du projet.
-
----
-
-## Organisation du dépôt
-
-La structure du dépôt GitHub est prévue comme suit :
-
-```text
-quant-lab-b07-tlt/
-│
-├── README.md
-├── app.py
-├── requirements.txt
-├── .gitignore
-├── .env.example
-│
-├── data/
-│   └── README.md
-│
-├── src/
-│   ├── __init__.py
-│   ├── data.py
-│   ├── features.py
-│   ├── risk.py
-│   ├── strategy.py
-│   ├── backtest.py
-│   ├── paper.py
-│   │
-│   └── models/
-│       └── __init__.py
-│
-├── notebooks/
-│   └── .gitkeep
-│
-├── configs/
-│   └── .gitkeep
-│
-├── tests/
-│   └── test_structure.py
-│
-└── reports/
-    └── .gitkeep
+## Lancement (Windows PowerShell, Python 3.12)
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.16.0+cpu"
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
+Aucune activation PowerShell nécessaire. En cas de Python 3.10 uniquement, installer Python 3.12 en parallèle : cette version est testée avec 3.12, pas 3.10. Voir [guide Windows et déploiement](docs/INSTALL_WINDOWS.md).
 
-## D02 — Collecte et audit des données
+Linux/macOS : `python3 -m venv .venv`, puis `source .venv/bin/activate`. Lancer depuis le dossier racine. Si PyTorch CPU est préféré, installer torch avec l'index CPU officiel de PyTorch avant le reste. Aucun secret ni compte de courtage.
 
-Pour ce deuxième livrable, nous avons récupéré les données historiques journalières de TLT et SPY depuis Yahoo Finance, pour la période du 2 janvier 2018 au 30 octobre 2026.
-
-Chaque actif contient 2 220 observations. Nous avons effectué plusieurs contrôles : valeurs manquantes, dates dupliquées, cohérence des prix OHLC, volumes négatifs et rendements extrêmes.
-
-Les contrôles automatiques n'ont signalé aucune anomalie et les deux séries possèdent les mêmes dates de cotation.
-
-Nous avons également généré des graphiques pour comparer l'évolution des prix ajustés et les rendements journaliers des deux actifs.
-
-Les données sont conservées dans un snapshot daté pour assurer la reproductibilité. Trois tests unitaires ont été exécutés avec succès.
-
-**Exécution :**
-
+Dans l'application, le mode DEMO charge les résultats réellement calculés sur le snapshot du 26/12/2026 et fonctionne sans connexion après installation. Les sept vues sont accessibles dans le menu latéral. Cliquer sur Réentraîner dans Model Laboratory pour relancer les modèles (plusieurs minutes). Ne pas confondre données gelées et acquisition LIVE.
 ```bash
-py -m pip install -r requirements.txt
-py -m src.data --mode download
-py -m pytest -v
+python -m pytest -q
+python -m src.reproduce
+python -m src.data --mode update
+python -m src.refresh
+python -m src.paper_daily --status
 ```
+Le recalcul académique utilise le snapshot fourni; LIVE écrit à part dans reports/live et ne modifie pas le résultat gelé. L'ancienne archive D01–D05 et les notebooks sont conservés dans docs et reports historiques. Les résultats de référence de cette version sont **reports/final/**, **reports/D06/** et **reports/D08/** (non les anciens rapports).
 
-Les fichiers de données et les résultats d'audit sont disponibles dans les dossiers `data/snapshots/` et `reports/`.
+## Version améliorée V2
+Accueil décisionnel en français, deux modalités de prévision distinctes, comparaison Gradient Boosting, variance constante et EWMA, calculateur VaR/ES en dollars, moteur d’exécution commun. Les résultats V1 et le journal original restent gelés. Recalcul des extensions : `python -m src.extension`. Lire [les résultats, limites et guide de démonstration V2](docs/MISE_A_JOUR_V2.md). Le dossier `reports/extensions_v2/` ne remplace pas les pièces scientifiques initiales.
 
-## D03 — Comparaison des modèles de prévision
+## Architecture
+```mermaid
+flowchart LR
+ A[TLT SPY OHLCV] --> B[Audit et snapshot]
+ B --> C[Variables retardées]
+ C --> D[ARIMA SARIMA SARIMAX]
+ C --> E[Ridge RF MLP]
+ D --> F[GARCH VaR ES]
+ D --> G[Signaux long cash]
+ E --> G
+ F --> G
+ G --> H[Backtest à ouverture suivante]
+ G --> I[Paper trading prospectif]
+ H --> J[Streamlit / exports]
+ I --> J
+```
+Architecture modulaire : src/data.py et market_context.py ; mean_models.py et run_mean.py ; ml_dl.py ; risk.py et volatility.py ; strategy.py ; backtest.py ; final_pipeline.py ; paper.py ; app.py. Grilles dans model_grids.py ; paramètres de stratégie dans configs/strategy.json.
 
-### Objectif
+## Livrables
+| Code | Pièces dans le dépôt |
+|---|---|
+| D01 | Ce README, architecture, docs/CONTRIBUTIONS.md |
+| D02 | src/data.py, data/README.md, DICTIONNAIRE_DONNEES.md, snapshots, reports/D02 |
+| D03 | notebooks, src/run_mean.py, reports/final/D03 |
+| D04 | src/risk.py, src/volatility.py, reports/final/D04 |
+| D05 | src/ml_dl.py, reports/final/D05 |
+| D06 | src/strategy.py, src/backtest.py, reports/D06, docs/REGLES_STRATEGIE.md |
+| D07 | app.py ; 7 vues DEMO et LIVE |
+| D08 | src/paper.py, src/paper_daily.py ; état et journal prospectifs ; docs/SUIVI_PROSPECTIF_D08.md |
+| D09 | requirements.txt, tests, configs, docs/GUIDE_UTILISATEUR.md, docs/DEPOT_GITHUB_D09.md, reports/D09, workflows GitHub |
+| D10 | reports/D10/Rapport_final_B07.pdf, Synthese_executive_B07.pdf, présentation et scénario live |
 
-Dans cette étape, nous cherchons à prévoir les rendements journaliers du TLT et à comparer plusieurs méthodes statistiques. L'objectif est de vérifier si un modèle plus complexe permet réellement d'obtenir de meilleures prévisions.
+## Périodes et validité
+Train 2018–2022, validation 2023–2024, test académique 02/01/2025–30/10/2026 (459 séances). Le snapshot LIVE fourni est daté du 26/12/2026, comprend 2 258 séances jusqu'au 24/12/2026, et peut intégrer des révisions Yahoo. Les hyperparamètres sont sélectionnés par validation uniquement. Choix ARIMA comme base commune du backtest et GARCH; hypothèse de coût aller-retour 0,20 %. La comparaison de tous les modèles est disponible dans D06. Les règles de cette version sont gelées le 27/12/2026 : le test sur données antérieures et le replay sont rétrospectifs, même si les signaux sont calculés causalement. Une preuve pré-enregistrée avant le test n'est pas revendiquée.
 
-### Modèles utilisés
+Le journal de replay contient 38 séances réelles du snapshot fourni entre 02/11 et 24/12/2026. **Il ne valide pas le critère des cinq séances prospectives après le gel.** Un premier signal prospectif a été sauvegardé pour l'ouverture du 28/12/2026; aucune exécution future n'est inventée. Voir le guide pour régler les ordres et enregistrer au moins 5 séances. Le dépôt GitHub doit être créé/actualisé par les membres; le ZIP contient les fichiers mais ne constitue pas une publication GitHub.
 
-Nous avons comparé quatre modèles :
+## Avertissement
+Projet pédagogique. Aucun argent réel. Les résultats ne sont ni des recommandations ni des preuves de rentabilité future.
 
-- **Modèle naïf :** prévoit un rendement nul pour le jour suivant. Il sert de référence.
-- **ARIMA :** utilise les valeurs passées de la série pour réaliser les prévisions.
-- **SARIMA :** ajoute une composante saisonnière.
-- **SARIMAX :** intègre une variable extérieure, ici le rendement retardé du SPY.
-
-### Résultats sur la période de validation (2023–2024)
-
-| Modèle  |      MAE |     RMSE |
-| ------- | -------: | -------: |
-| Naïf    | 0,008267 | 0,010338 |
-| ARIMA   | 0,008246 | 0,010317 |
-| SARIMA  | 0,008359 | 0,010428 |
-| SARIMAX | 0,008270 | 0,010339 |
-
-Le modèle ARIMA obtient la RMSE la plus faible. Nous l'avons donc retenu pour l'évaluation finale.
-
-### Résultats sur la période de test (2025–2026)
-
-| Modèle |      MAE |     RMSE |
-| ------ | -------: | -------: |
-| Naïf   | 0,005422 | 0,006953 |
-| ARIMA  | 0,005415 | 0,006946 |
-
-ARIMA reste légèrement meilleur que le modèle naïf, mais la différence est très faible.
-
-Les diagnostics montrent également que les modèles ne capturent pas toutes les dépendances présentes dans la série.
-
-### Conclusion
-
-Cette comparaison montre qu'un modèle plus complexe n'est pas forcément plus performant. ARIMA donne les meilleurs résultats dans notre étude, mais son amélioration reste limitée.
-
-Pour répondre à notre problématique principale, nous devrons ensuite vérifier si cette petite amélioration statistique peut réellement apporter un avantage dans une stratégie de trading.
+## Suivi et dépôt
+D08 : `python -m src.paper_daily` automatise localement le suivi et vérifie les empreintes; `--status` audite l’état sans modifier le journal. Voir [SUIVI_PROSPECTIF_D08.md](docs/SUIVI_PROSPECTIF_D08.md). Le workflow GitHub optionnel peut enregistrer les preuves chaque séance après activation explicite. D09 : [DEPOT_GITHUB_D09.md](docs/DEPOT_GITHUB_D09.md) décrit l’installation CPU, la vérification et la publication. Les résultats historiques et le signal initial n’ont pas été modifiés. Le dépôt distant n’est pas attesté dans ce fichier tant que le binôme ne l’a pas effectivement publié.

@@ -1,7 +1,12 @@
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
 .venv/
 venv/
 .env
+.env.*
+!.env.example
+.streamlit/secrets.toml
 .vscode/
+.ipynb_checkpoints/
+*.tmp

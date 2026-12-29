@@ -5,7 +5,13 @@
 **Binôme :** Meryam Aznak et Nouhaila Elbouhali
 
 Version scientifique; dépôt consolidé. Application Streamlit de recherche et de simulation. Aucun courtier, argent réel, vente à découvert ou levier. Ce projet n'est pas un service de conseil en investissement.
+## Liens de soutenance
 
+> ### [Voir la vidéo de démonstration Streamlit](https://drive.google.com/drive/folders/1nLAd2FZD7fGyMjWFH34odad-uzTykCus?usp=sharing)
+>
+> ### [Consulter la présentation de soutenance](https://drive.google.com/file/d/1iAK8-n9OP9KdnDSwcSq3yobrfWFULTbi/view?usp=sharing)
+
+---
 ## Sommaire
 
 1. [Problématique et objectifs](#1-problématique-et-objectifs)
